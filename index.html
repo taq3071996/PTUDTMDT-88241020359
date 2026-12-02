@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio học tập của Truonganh Quan - Sinh viên ngành Thương mại điện tử.">
+  <meta name="theme-color" content="#043f77">
+  <title>Truonganh Quan | Academic Portfolio</title>
+
+  <!-- Google Fonts và Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    /* =========================================================
+       1. DESIGN TOKENS & RESET
+       ========================================================= */
+    :root {
+      --navy: #043f77;
+      --blue: #0a61b5;
+      --accent: #3ea6ff;
+      --ink: #1a1a1a;
+      --muted: #62748a;
+      --surface: #ffffff;
+      --background: #f8fbff;
+      --line: #e5edf5;
+      --shadow: 0 18px 45px rgba(4, 63, 119, .09);
+      --shadow-hover: 0 24px 55px rgba(4, 63, 119, .16);
+      --radius: 20px;
+      --container: 1160px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--background);
+      font-family: "Inter", sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(var(--container), calc(100% - 48px)); margin-inline: auto; }
+    .section { padding: 100px 0; }
+    .section--white { background: #fff; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: var(--blue); font-size: .76rem; font-weight: 800;
+      letter-spacing: .14em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 24px; height: 2px; background: var(--accent); }
+    .section-heading { max-width: 690px; margin-bottom: 42px; }
+    .section-heading h2 {
+      margin: 12px 0 12px; color: var(--navy);
+      font: 700 clamp(1.8rem, 4vw, 2.55rem)/1.2 "Poppins", sans-serif;
+      letter-spacing: -.04em;
+    }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 1rem; }
+
+    /* =========================================================
+       2. NAVIGATION
+       ========================================================= */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,.9);
+      border-bottom: 1px solid rgba(229,237,245,.85);
+      backdrop-filter: blur(16px);
+    }
+    .nav {
+      min-height: 76px; display: flex; align-items: center;
+      justify-content: space-between; gap: 24px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 11px;
+      color: var(--navy); font: 800 1.02rem "Poppins", sans-serif;
+      letter-spacing: -.03em;
+    }
+    .brand-mark {
+      width: 36px; height: 36px; display: grid; place-items: center;
+      border-radius: 11px; color: #fff; background: var(--navy);
+      box-shadow: 0 7px 16px rgba(4,63,119,.2);
+    }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a {
+      color: #52657a; font-size: .86rem; font-weight: 600;
+      transition: color .25s ease;
+    }
+    .nav-links a:hover { color: var(--blue); }
+
+    /* =========================================================
+       3. HERO
+       ========================================================= */
+    .hero {
+      position: relative; overflow: hidden; padding: 92px 0 100px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(62,166,255,.24), transparent 27%),
+        radial-gradient(circle at 8% 100%, rgba(10,97,181,.42), transparent 32%),
+        linear-gradient(120deg, #032f59 0%, #043f77 56%, #07549a 100%);
+    }
+    .hero::after {
+      content: ""; position: absolute; width: 440px; height: 440px;
+      border: 1px solid rgba(255,255,255,.1); border-radius: 50%;
+      right: -180px; bottom: -260px; box-shadow: 0 0 0 55px rgba(255,255,255,.025), 0 0 0 110px rgba(255,255,255,.02);
+    }
+    .hero-grid {
+      position: relative; z-index: 1; display: grid;
+      grid-template-columns: 1.25fr .75fr; align-items: center; gap: 64px;
+    }
+    .hero-kicker {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 8px 13px; border: 1px solid rgba(255,255,255,.2);
+      border-radius: 99px; color: #d8ecff; background: rgba(255,255,255,.07);
+      font-size: .76rem; font-weight: 600; letter-spacing: .04em;
+    }
+    .hero-kicker i { color: #83c7ff; }
+    .hero h1 {
+      margin: 22px 0 14px; font: 800 clamp(2.5rem, 6vw, 4.55rem)/1.08 "Poppins", sans-serif;
+      letter-spacing: -.055em;
+    }
+    .hero h1 span { color: #83c7ff; }
+    .hero-subtitle { margin: 0; color: #d4e5f5; font-size: 1.1rem; }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 10px 24px;
+      margin: 26px 0 30px; color: #d4e5f5; font-size: .9rem;
+    }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 9px; }
+    .hero-meta i { color: #83c7ff; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; }
+    .btn {
+      min-height: 48px; display: inline-flex; align-items: center; justify-content: center;
+      gap: 10px; padding: 0 20px; border: 1px solid transparent; border-radius: 10px;
+      font-size: .88rem; font-weight: 700; transition: transform .25s, box-shadow .25s, background .25s;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { color: var(--navy); background: #fff; box-shadow: 0 9px 24px rgba(0,0,0,.13); }
+    .btn-primary:hover { box-shadow: 0 14px 30px rgba(0,0,0,.2); }
+    .btn-outline { color: #fff; border-color: rgba(255,255,255,.38); background: rgba(255,255,255,.06); }
+    .btn-outline:hover { background: rgba(255,255,255,.15); }
+    .hero-visual { display: flex; justify-content: center; align-items: center; }
+    .portrait-wrap {
+      position: relative; width: min(300px, 72vw); aspect-ratio: 1;
+      display: grid; place-items: center; border-radius: 50%;
+      background: linear-gradient(145deg, rgba(255,255,255,.25), rgba(255,255,255,.04));
+      border: 1px solid rgba(255,255,255,.3); box-shadow: 0 30px 70px rgba(0,0,0,.22);
+    }
+    .portrait-wrap::before {
+      content: ""; position: absolute; inset: 13px; border: 1px dashed rgba(255,255,255,.35);
+      border-radius: 50%;
+    }
+    .portrait {
+      width: 78%; aspect-ratio: 1; border-radius: 50%; object-fit: cover;
+      border: 7px solid rgba(255,255,255,.92); background: #dceeff;
+    }
+    .portrait-note {
+      position: absolute; right: -18px; bottom: 28px; padding: 12px 16px;
+      color: var(--navy); background: #fff; border-radius: 12px;
+      box-shadow: var(--shadow); font-size: .78rem; font-weight: 800;
+    }
+
+    /* =========================================================
+       4. ABOUT
+       ========================================================= */
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 54px; align-items: start; }
+    .about-copy p { color: #586b80; margin: 0 0 16px; }
+    .about-copy strong { color: var(--navy); }
+    .skill-panel {
+      padding: 28px; border: 1px solid var(--line); border-radius: var(--radius);
+      background: #fff; box-shadow: var(--shadow);
+    }
+    .skill-panel h3 { margin: 0 0 20px; color: var(--navy); font: 700 1.1rem "Poppins", sans-serif; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill-tag {
+      display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px;
+      border: 1px solid #e2effb; border-radius: 9px; color: #315b80;
+      background: #f4f9ff; font-size: .82rem; font-weight: 600;
+    }
+    .skill-tag i { color: var(--blue); }
+
+    /* =========================================================
+       5. COURSE OVERVIEW
+       ========================================================= */
+    .course-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .course-card {
+      min-height: 205px; padding: 25px; border: 1px solid var(--line);
+      border-radius: 17px; background: #fff; box-shadow: 0 8px 25px rgba(4,63,119,.045);
+      transition: transform .3s, box-shadow .3s, border-color .3s;
+    }
+    .course-card:hover { transform: translateY(-6px); border-color: #c5e2fb; box-shadow: var(--shadow-hover); }
+    .course-icon {
+      width: 48px; height: 48px; display: grid; place-items: center;
+      margin-bottom: 20px; border-radius: 14px; color: var(--blue);
+      background: #eaf5ff; font-size: 1.2rem;
+    }
+    .course-card h3 { margin: 0 0 8px; color: var(--navy); font: 700 1.02rem "Poppins", sans-serif; }
+    .course-card p { margin: 0; color: var(--muted); font-size: .87rem; }
+
+    /* =========================================================
+       6. LAB EXERCISES DASHBOARD
+       ========================================================= */
+    .lab-topline {
+      display: flex; align-items: end; justify-content: space-between;
+      gap: 20px; margin-bottom: 28px;
+    }
+    .lab-count {
+      display: inline-flex; align-items: center; gap: 9px; padding: 9px 13px;
+      color: var(--blue); background: #edf6ff; border-radius: 9px;
+      font-size: .8rem; font-weight: 700; white-space: nowrap;
+    }
+    .lab-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 17px; }
+    .lab-card {
+      position: relative; display: flex; flex-direction: column; min-height: 220px;
+      padding: 22px; overflow: hidden; border: 1px solid var(--line);
+      border-radius: 16px; background: #fff;
+      transition: transform .28s, box-shadow .28s, border-color .28s;
+    }
+    .lab-card::before {
+      content: ""; position: absolute; width: 90px; height: 90px; top: -45px; right: -42px;
+      border-radius: 50%; background: #edf6ff; transition: transform .3s;
+    }
+    .lab-card:hover { transform: translateY(-5px); border-color: #c5e2fb; box-shadow: var(--shadow-hover); }
+    .lab-card:hover::before { transform: scale(1.7); }
+    .lab-number {
+      position: relative; z-index: 1; color: var(--accent);
+      font: 800 .75rem "Poppins", sans-serif; letter-spacing: .08em;
+    }
+    .lab-card h3 { position: relative; margin: 13px 0 7px; color: var(--navy); font: 700 1.02rem "Poppins", sans-serif; }
+    .lab-card p { margin: 0 0 20px; color: var(--muted); font-size: .82rem; line-height: 1.6; }
+    .lab-link {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: auto;
+      color: var(--blue); font-size: .82rem; font-weight: 800;
+      transition: gap .25s;
+    }
+    .lab-link:hover { gap: 13px; }
+
+    /* =========================================================
+       7. LEARNING OUTCOMES
+       ========================================================= */
+    .outcome-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .outcome {
+      display: flex; align-items: flex-start; gap: 13px; padding: 19px;
+      border: 1px solid var(--line); border-radius: 14px; background: #fff;
+    }
+    .outcome-icon {
+      flex: 0 0 38px; width: 38px; height: 38px; display: grid; place-items: center;
+      border-radius: 11px; color: var(--blue); background: #eaf5ff;
+    }
+    .outcome h3 { margin: 1px 0 4px; color: var(--navy); font-size: .9rem; }
+    .outcome p { margin: 0; color: var(--muted); font-size: .77rem; line-height: 1.5; }
+
+    /* =========================================================
+       8. SELF ASSESSMENT
+       ========================================================= */
+    .assessment { position: relative; overflow: hidden; padding: 38px; border-radius: 22px; color: #fff; background: linear-gradient(115deg, #043f77, #0a61b5); }
+    .assessment::after { content: "\f19d"; position: absolute; right: 35px; bottom: -35px; color: rgba(255,255,255,.07); font: 900 10rem "Font Awesome 6 Free"; }
+    .assessment h2 { position: relative; z-index: 1; margin: 0 0 15px; font: 700 1.55rem "Poppins", sans-serif; }
+    .assessment p { position: relative; z-index: 1; max-width: 900px; margin: 0; color: #e0efff; font-size: .94rem; }
+
+    /* =========================================================
+       9. FOOTER
+       ========================================================= */
+    .site-footer { padding: 35px 0; color: #d6e5f3; background: #032d53; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .footer-name { color: #fff; font: 700 1rem "Poppins", sans-serif; }
+    .footer-meta { margin-top: 4px; color: #a9c2d9; font-size: .78rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .footer-links a { display: inline-flex; align-items: center; gap: 8px; color: #d6e5f3; font-size: .83rem; transition: color .2s; }
+    .footer-links a:hover { color: #83c7ff; }
+    .copyright { margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.12); color: #8eabc5; font-size: .75rem; }
+
+    /* =========================================================
+       10. SCROLL REVEAL (CSS-only progressive enhancement)
+       ========================================================= */
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal { animation: fade-up .7s ease both; }
+      .course-card, .lab-card, .outcome, .skill-panel, .assessment { animation: fade-up .7s ease both; }
+    }
+
+    /* =========================================================
+       11. RESPONSIVE BREAKPOINTS
+       ========================================================= */
+    @media (max-width: 980px) {
+      .hero-grid { gap: 35px; }
+      .lab-grid { grid-template-columns: repeat(3, 1fr); }
+      .outcome-grid { grid-template-columns: repeat(2, 1fr); }
+      .course-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .container { width: min(100% - 36px, var(--container)); }
+      .section { padding: 74px 0; }
+      .nav { min-height: 68px; }
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: .76rem; }
+      .nav-links a:nth-child(2), .nav-links a:nth-child(3) { display: none; }
+      .hero { padding: 70px 0 78px; }
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-copy { order: 2; }
+      .hero-visual { order: 1; }
+      .hero-meta, .hero-actions { justify-content: center; }
+      .hero h1 { font-size: clamp(2.5rem, 11vw, 3.6rem); }
+      .portrait-wrap { width: 220px; }
+      .portrait-note { right: -12px; bottom: 18px; }
+      .about-grid { grid-template-columns: 1fr; gap: 28px; }
+      .lab-topline { align-items: flex-start; flex-direction: column; }
+      .lab-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 480px) {
+      .container { width: calc(100% - 30px); }
+      .brand { font-size: .9rem; }
+      .nav-links { gap: 10px; }
+      .nav-links a { font-size: .7rem; }
+      .hero-meta { flex-direction: column; align-items: center; gap: 7px; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn { width: 100%; }
+      .course-grid, .lab-grid, .outcome-grid { grid-template-columns: 1fr; }
+      .course-card { min-height: auto; }
+      .lab-card { min-height: 190px; }
+      .assessment { padding: 27px 23px; }
+      .assessment::after { right: 10px; font-size: 7rem; }
+      .footer-links { flex-direction: column; gap: 10px; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Thanh điều hướng -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Về đầu trang">
+        <span class="brand-mark">Q</span>
+        <span>QUAN<span style="color:#3ea6ff">.</span>PORTFOLIO</span>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#about">About</a>
+        <a href="#course">Course</a>
+        <a href="#labs">Exercises</a>
+        <a href="#outcomes">Outcomes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker"><i class="fa-solid fa-graduation-cap"></i> ACADEMIC PORTFOLIO · 2026</div>
+          <h1>Truonganh<br><span>Quan</span></h1>
+          <p class="hero-subtitle">Sinh viên ngành Thương mại điện tử</p>
+          <div class="hero-meta">
+            <span><i class="fa-regular fa-id-card"></i> MSSV: 88241020359</span>
+            <span><i class="fa-solid fa-book-open"></i> Phát triển Ứng dụng Thương mại Điện tử</span>
+          </div>
+          <div class="hero-actions">
+            <!-- Thay URL bên dưới bằng repository GitHub thực tế -->
+            <a class="btn btn-primary" href="https://github.com/" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-github"></i> GitHub Repository
+            </a>
+            <!-- Thay URL bên dưới bằng địa chỉ GitHub Pages sau khi deploy -->
+            <a class="btn btn-outline" href="https://your-username.github.io/" target="_blank" rel="noopener noreferrer">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> GitHub Pages
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="portrait-wrap">
+            <!-- Ảnh placeholder SVG nhúng trực tiếp: thay src bằng ảnh cá nhân nếu muốn -->
+            <img class="portrait"
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23d9efff'/%3E%3Cstop offset='1' stop-color='%239bcfff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='400' fill='url(%23g)'/%3E%3Ccircle cx='200' cy='145' r='76' fill='%23043f77' opacity='.82'/%3E%3Cpath d='M62 400c10-95 65-145 138-145s128 50 138 145' fill='%23043f77' opacity='.82'/%3E%3Ctext x='200' y='375' font-family='Arial' font-size='22' text-anchor='middle' fill='white' opacity='.8'%3EYOUR PHOTO%3C/text%3E%3C/svg%3E"
+              alt="Ảnh đại diện placeholder của Truonganh Quan">
+            <span class="portrait-note"><i class="fa-solid fa-code"></i> Learn · Build · Grow</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT ME -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">01 / About me</span>
+          <h2>Giới thiệu bản thân</h2>
+          <p>Hành trình học tập, phát triển tư duy công nghệ và khám phá lĩnh vực thương mại điện tử.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>Tôi là <strong>Truonganh Quan</strong>, sinh viên ngành Thương mại điện tử. Tôi quan tâm đến sự kết hợp giữa công nghệ, trải nghiệm người dùng và hoạt động kinh doanh trên nền tảng số.</p>
+            <p>Thông qua môn học <strong>Phát triển Ứng dụng Thương mại Điện tử</strong>, tôi đặt mục tiêu xây dựng nền tảng vững chắc về thiết kế giao diện web, cấu trúc trang, khả năng tương thích đa thiết bị và quy trình triển khai sản phẩm lên môi trường trực tuyến.</p>
+            <p>Tôi hướng đến việc học thông qua thực hành: chủ động thử nghiệm, phân tích lỗi, cải thiện chất lượng mã nguồn và từng bước xây dựng các sản phẩm web có tính ứng dụng.</p>
+          </div>
+          <aside class="skill-panel">
+            <h3><i class="fa-solid fa-layer-group"></i> Skills & Interests</h3>
+            <div class="skill-list">
+              <span class="skill-tag"><i class="fa-brands fa-html5"></i> HTML5</span>
+              <span class="skill-tag"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
+              <span class="skill-tag"><i class="fa-solid fa-mobile-screen"></i> Responsive Design</span>
+              <span class="skill-tag"><i class="fa-brands fa-github"></i> GitHub</span>
+              <span class="skill-tag"><i class="fa-solid fa-code"></i> Web Fundamentals</span>
+              <span class="skill-tag"><i class="fa-solid fa-cart-shopping"></i> E-commerce</span>
+              <span class="skill-tag"><i class="fa-solid fa-pen-ruler"></i> UI Design</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. COURSE OVERVIEW -->
+    <section class="section section--white" id="course">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">02 / Course overview</span>
+          <h2>Phát triển Ứng dụng Thương mại Điện tử</h2>
+          <p>Môn học cung cấp kiến thức nền tảng và kỹ năng thực hành để xây dựng, trình bày và triển khai giao diện website.</p>
+        </div>
+        <div class="course-grid">
+          <article class="course-card">
+            <div class="course-icon"><i class="fa-brands fa-html5"></i></div>
+            <h3>HTML5 Structure</h3>
+            <p>Tổ chức nội dung website bằng các thẻ HTML có ngữ nghĩa, rõ ràng và dễ bảo trì.</p>
+          </article>
+          <article class="course-card">
+            <div class="course-icon"><i class="fa-brands fa-css3-alt"></i></div>
+            <h3>CSS3 Styling</h3>
+            <p>Định dạng giao diện, màu sắc, typography, khoảng cách và hiệu ứng tương tác.</p>
+          </article>
+          <article class="course-card">
+            <div class="course-icon"><i class="fa-solid fa-tablet-screen-button"></i></div>
+            <h3>Responsive Design</h3>
+            <p>Thiết kế bố cục linh hoạt, tối ưu khả năng hiển thị trên desktop, tablet và mobile.</p>
+          </article>
+          <article class="course-card">
+            <div class="course-icon"><i class="fa-brands fa-github"></i></div>
+            <h3>GitHub Workflow</h3>
+            <p>Làm quen với repository, quản lý phiên bản và lưu trữ mã nguồn dự án.</p>
+          </article>
+          <article class="course-card">
+            <div class="course-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+            <h3>GitHub Pages</h3>
+            <p>Triển khai website tĩnh lên Internet và chia sẻ sản phẩm học tập qua đường dẫn công khai.</p>
+          </article>
+          <article class="course-card">
+            <div class="course-icon"><i class="fa-solid fa-compass-drafting"></i></div>
+            <h3>Web Development</h3>
+            <p>Kết hợp cấu trúc và trình bày để tạo ra giao diện nhất quán, thân thiện với người dùng.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LAB EXERCISES -->
+    <section class="section" id="labs">
+      <div class="container">
+        <div class="lab-topline">
+          <div class="section-heading" style="margin-bottom:0">
+            <span class="eyebrow">03 / Practical work</span>
+            <h2>Lab Exercises</h2>
+            <p>Tổng hợp các bài thực hành trong Lab 04. Chọn từng bài để xem nội dung chi tiết.</p>
+          </div>
+          <span class="lab-count"><i class="fa-solid fa-folder-open"></i> 13 Exercises</span>
+        </div>
+
+        <div class="lab-grid">
+          <!-- Đường dẫn được thiết lập theo cấu trúc thư mục yêu cầu -->
+          <article class="lab-card"><span class="lab-number">EXERCISE 01</span><h3>Exercise 4.1</h3><p>Thực hành cấu trúc HTML và các thành phần cơ bản của trang web.</p><a class="lab-link" href="Lab04/Exercise01/index.html">View Exercise <i class="fa-solid fa-arrow-right"></i></a></article>
+          <article class="lab-card"><span class="lab-number">EXERCISE 02</span><h3>Exercise 4.2</h3><p>Làm quen với cách áp dụng CSS để định dạng nội dung trang.</p><a class="lab-link" href="Lab04/Exercise02/index.html">View Exercise <i class="fa-solid fa-arrow-right"></i></a></article>
+          <article class="lab-card"><span class="lab-number">EXERCISE 03</span><h3>Exercise 4.3</h3><p>Khám phá CSS selectors và cách lựa chọn phần tử HTML.</p><a class="lab-link" href="Lab04/Exercise03/index.html">View Exercise <i class="fa-solid fa-arrow-right"></i></a></article>
+          <article class="lab-card"><span class="lab-number">EXERCISE 04</span><h3>Exercise 4.4</h3><p>Vận dụng CSS Box Model để kiểm soát kích thước và khoảng cách.</p><a class="lab-link" href="Lab04/Exercise04/index.html">View Exercise <i class="fa-solid fa-arrow-right"></i></a></article>
+          <article class="lab-card"><span class="lab-number">EXERCISE 05</span><h3>Exercise 4.5</h3><p>Thực hành background, màu sắc và hình ảnh nền cho giao diện.</p><a class="lab-link" href="Lab04/Exercise05/index.html">View Exercise <i class="fa-solid fa-arrow-right"></i></a></article>
+          <article class="lab-card"><span class="lab-number">EXERCISE 06</span><h3>Exercise 4.6</h3><p>Thiết lập typography, font chữ, cỡ chữ và khả năng đọc.</p><a class="lab-link" href="Lab04/Exercise06/index.html">View Exercise <i class="fa-solid fa-arrow-right"></i></a></article>
+          <article class="lab-card"><span class="lab-number">EXERCISE 07</span><h3>Exercise 4.7</h3><p>Tổ chức bố cục và căn chỉnh thành phần bằng CSS.</p><a class="lab-link" href="Lab04/Exercise07/index.html">View Exercise <i class="fa-solid fa-arrow-right"></i></a></article>
+          <article class="lab-card"><span class="lab-number">EXERCISE 08</span><h3>Exercise 4.8</h3><p>Ứng dụng Flexbox và Grid để xây dựng layout linh hoạt.</p><a class="lab-link" href="Lab04/Exercise08/index.html">View Exercise <i class="fa-solid fa-arrow-right"></i></a></article>
+          <article class="lab-card"><span class="lab-number">EXERCISE 09</span><h3>Exercise 4.9</h3><p>Điều chỉnh giao diện theo nhiều kích thước màn hình.</p><a class="lab-link" href="Lab04/Exercise09/index.html">View Exercise <i class="fa-solid fa-arrow-right"></i></a></article>
+          <article class="lab-card"><span class="lab-number">EXERCISE 10</span><h3>Exercise 4.10</h3><p>Tìm hiểu CSS cascade, specificity và thứ tự ưu tiên quy tắc.</p><a class="lab-link" href="Lab04/Exercise10/index.html">View Exercise <i class="fa-solid fa-arrow-right"></i></a></article>
+          <article class="lab-card"><span class="lab-number">EXERCISE 11</span><h3>Exercise 4.11</h3><p>Sử dụng pseudo-classes để tạo trạng thái tương tác.</p><a class="lab-link" href="Lab04/Exercise11/index.html">View Exercise <i class="fa-solid fa-arrow-right"></i></a></article>
+          <article class="lab-card"><span class="lab-number">EXERCISE 12</span><h3>Exercise 4.12</h3><p>Thực hành attribute selectors để chọn phần tử theo thuộc tính.</p><a class="lab-link" href="Lab04/Exercise12/index.html">View Exercise <i class="fa-solid fa-arrow-right"></i></a></article>
+          <article class="lab-card"><span class="lab-number">EXERCISE 13</span><h3>Exercise 4.13</h3><p>Tổng hợp kiến thức đã học để hoàn thiện bài thực hành.</p><a class="lab-link" href="Lab04/Exercise13/index.html">View Exercise <i class="fa-solid fa-arrow-right"></i></a></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LEARNING OUTCOMES -->
+    <section class="section section--white" id="outcomes">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">04 / Learning outcomes</span>
+          <h2>Kết quả học tập</h2>
+          <p>Các kiến thức và kỹ năng trọng tâm được củng cố qua bài giảng và hoạt động thực hành.</p>
+        </div>
+        <div class="outcome-grid">
+          <article class="outcome"><span class="outcome-icon"><i class="fa-solid fa-crosshairs"></i></span><div><h3>CSS Selectors</h3><p>Lựa chọn chính xác phần tử cần định dạng.</p></div></article>
+          <article class="outcome"><span class="outcome-icon"><i class="fa-solid fa-cube"></i></span><div><h3>Box Model</h3><p>Hiểu content, padding, border và margin.</p></div></article>
+          <article class="outcome"><span class="outcome-icon"><i class="fa-solid fa-image"></i></span><div><h3>Background Styling</h3><p>Kiểm soát màu nền, hình nền và cách hiển thị.</p></div></article>
+          <article class="outcome"><span class="outcome-icon"><i class="fa-solid fa-font"></i></span><div><h3>Typography</h3><p>Thiết lập font chữ và phân cấp nội dung.</p></div></article>
+          <article class="outcome"><span class="outcome-icon"><i class="fa-solid fa-mobile-screen"></i></span><div><h3>Responsive Layout</h3><p>Xây dựng giao diện thích ứng nhiều thiết bị.</p></div></article>
+          <article class="outcome"><span class="outcome-icon"><i class="fa-solid fa-list-ol"></i></span><div><h3>CSS Cascade</h3><p>Hiểu inheritance, specificity và thứ tự áp dụng.</p></div></article>
+          <article class="outcome"><span class="outcome-icon"><i class="fa-regular fa-hand-pointer"></i></span><div><h3>Pseudo Classes</h3><p>Tạo trạng thái hover, focus và tương tác.</p></div></article>
+          <article class="outcome"><span class="outcome-icon"><i class="fa-solid fa-filter"></i></span><div><h3>Attribute Selectors</h3><p>Chọn phần tử dựa trên giá trị thuộc tính.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SELF ASSESSMENT -->
+    <section class="section">
+      <div class="container">
+        <div class="assessment">
+          <h2><i class="fa-solid fa-chart-line"></i> Self Assessment</h2>
+          <p>Trong quá trình học môn Phát triển Ứng dụng Thương mại Điện tử, tôi đã từng bước hiểu rõ hơn cách một website được xây dựng từ cấu trúc HTML đến phần trình bày bằng CSS. Tôi có thể sử dụng các bộ chọn CSS, vận dụng Box Model, định dạng typography và xây dựng bố cục với Flexbox, Grid. Bên cạnh đó, tôi đã tiếp cận tư duy thiết kế responsive để giao diện hoạt động tốt trên nhiều thiết bị, đồng thời hiểu quy trình quản lý mã nguồn và triển khai website bằng GitHub Pages. Qua các bài thực hành, tôi cải thiện khả năng đọc hiểu yêu cầu, tự tìm nguyên nhân lỗi và hoàn thiện sản phẩm. Tôi nhận thấy mình cần tiếp tục luyện tập để viết mã tối ưu, có tính tái sử dụng và nâng cao trải nghiệm người dùng.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-name">Truonganh Quan</div>
+          <div class="footer-meta">MSSV: 88241020359 · E-commerce Student</div>
+        </div>
+        <div class="footer-links">
+          <!-- Cập nhật các liên kết cá nhân trước khi public -->
+          <a href="https://github.com/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
+          <a href="mailto:your-email@example.com"><i class="fa-regular fa-envelope"></i> your-email@example.com</a>
+        </div>
+      </div>
+      <div class="copyright">© 2026 Truonganh Quan. Academic Portfolio · Phát triển Ứng dụng Thương mại Điện tử.</div>
+    </div>
+  </footer>
+</body>
+</html>
