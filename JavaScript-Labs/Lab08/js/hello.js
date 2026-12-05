@@ -1,0 +1,10 @@
+document.write("this text was written from JS");
+var count = 1;
+document.write(" Count = " + count);
+count++;
+var output = "<br>Count = " + count;
+document.write(output);
+//alert("Hello World!");
+console.log("script within the <head> element");
+console.warn("oh no this is a warning");
+console.error("panic!! error!!");
