@@ -1,6 +1,7 @@
+/*
 const screen = document.getElementById("game-screen");
-
 screen.innerHTML += "Nội dung";
+*/
 // Thông tin nhân vật
 const name = "TruongAnhQuan";
 const mssv = 88242020348;
