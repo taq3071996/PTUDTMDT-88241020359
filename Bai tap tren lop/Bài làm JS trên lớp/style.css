@@ -1,0 +1,129 @@
+/* =========================
+   RPG DRAGON BATTLE THEME
+========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap');
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Cinzel', serif;
+    background:
+        linear-gradient(
+            rgba(0,0,0,.75),
+            rgba(0,0,0,.85)
+        ),
+        url("https://images.unsplash.com/photo-1518709268805-4e9042af2176?q=80&w=1600");
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+
+    color:#f8e7b5;
+
+    max-width:1000px;
+    margin:auto;
+    padding:30px;
+
+    line-height:1.8;
+    font-size:18px;
+}
+
+/* Tiêu đề cấp độ và các khối lớn */
+body br + br{
+    margin-top:10px;
+}
+
+/* Hiệu ứng chữ */
+body{
+    text-shadow:
+        0 0 4px rgba(255,200,80,.4);
+}
+
+/* Các dòng quan trọng */
+strong{
+    color:#ffd700;
+}
+
+/* Cuộn trang đẹp hơn */
+::-webkit-scrollbar{
+    width:12px;
+}
+
+::-webkit-scrollbar-track{
+    background:#111;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#8b0000;
+    border-radius:10px;
+}
+
+/* Hiệu ứng animation xuất hiện */
+body{
+    animation:fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Hiệu ứng chữ chiến thắng */
+.win{
+    color:#00ff88;
+    font-size:24px;
+    font-weight:bold;
+}
+
+/* Hiệu ứng chữ thất bại */
+.lose{
+    color:#ff4444;
+    font-size:24px;
+    font-weight:bold;
+}
+
+/* Màu các loại chỉ số */
+.stat-strength{
+    color:#ff7043;
+}
+
+.stat-agility{
+    color:#4dd0e1;
+}
+
+.stat-intel{
+    color:#ba68c8;
+}
+
+/* Responsive */
+@media(max-width:768px){
+
+    body{
+        padding:15px;
+        font-size:16px;
+    }
+
+}
+
+#game-screen{
+    background:rgba(0,0,0,.75);
+    border:3px solid #c89b3c;
+    border-radius:15px;
+
+    padding:30px;
+
+    box-shadow:
+        0 0 20px rgba(255,215,0,.3),
+        0 0 50px rgba(255,100,0,.2);
+
+    margin-top:20px;
+}
